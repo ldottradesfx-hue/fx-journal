@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import MetricCard from '../components/MetricCard';
 import AddAccountForm from '../components/AddAccountForm';
@@ -41,13 +41,13 @@ export default function Accounts() {
   }, [id, accounts]);
 
   async function loadAccounts() {
-    const res = await axios.get('/api/accounts');
+    const res = await api.get('/api/accounts');
     setAccounts(res.data);
     setLoading(false);
   }
 
   async function loadAccountTrades(accountId) {
-    const res = await axios.get('/api/trades', { params: { account_id: accountId } });
+    const res = await api.get('/api/trades', { params: { account_id: accountId } });
     setAccountTrades(res.data);
   }
 

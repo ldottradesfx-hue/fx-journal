@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 
 const DEFAULT = { name: '', broker: '', account_type: 'live', starting_balance: '', currency: 'USD' };
 
@@ -14,7 +14,7 @@ export default function AddAccountForm({ onSave, onClose }) {
     e.preventDefault();
     setSaving(true); setError('');
     try {
-      const res = await axios.post('/api/accounts', form);
+      const res = await api.post('/api/accounts', form);
       onSave(res.data);
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to save account');

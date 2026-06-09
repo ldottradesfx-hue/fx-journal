@@ -3,9 +3,14 @@ const { getDb } = require('./database');
 
 const db = getDb();
 
-// Clear existing data
-db.exec(`DELETE FROM ai_reports; DELETE FROM trades; DELETE FROM accounts;`);
-db.exec(`DELETE FROM sqlite_sequence WHERE name IN ('accounts','trades','ai_reports');`);
+// Only seed if the database is empty
+const existing = db.prepare('SELECT COUNT(*) as count FROM accounts').get();
+if (existing.count > 0) {
+  console.log('Database already has data — skipping seed.');
+  process.exit(0);
+}
+
+console.log('Empty database detected — seeding sample data...');
 
 // Insert accounts
 const insertAccount = db.prepare(`

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import ReactMarkdown from 'react-markdown';
 
 function formatDate(dt) {
@@ -21,7 +21,7 @@ export default function AIAnalysis() {
   }, []);
 
   async function loadReports() {
-    const res = await axios.get('/api/ai');
+    const res = await api.get('/api/ai');
     setReports(res.data);
     if (res.data.length > 0 && !selectedReport) setSelectedReport(res.data[0]);
     setLoading(false);
@@ -31,7 +31,7 @@ export default function AIAnalysis() {
     setGenerating(true);
     setError('');
     try {
-      const res = await axios.post('/api/ai/generate');
+      const res = await api.post('/api/ai/generate');
       setReports(prev => [res.data, ...prev]);
       setSelectedReport(res.data);
     } catch (err) {
@@ -43,7 +43,7 @@ export default function AIAnalysis() {
 
   async function deleteReport(id, e) {
     e.stopPropagation();
-    await axios.delete(`/api/ai/${id}`);
+    await api.delete(`/api/ai/${id}`);
     const next = reports.filter(r => r.id !== id);
     setReports(next);
     if (selectedReport?.id === id) setSelectedReport(next[0] || null);

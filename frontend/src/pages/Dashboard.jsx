@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, Cell,
@@ -52,7 +52,7 @@ export default function Dashboard() {
   const [accounts, setAccounts] = useState([]);
 
   useEffect(() => {
-    Promise.all([axios.get('/api/stats'), axios.get('/api/accounts')]).then(([s, a]) => {
+    Promise.all([api.get('/api/stats'), api.get('/api/accounts')]).then(([s, a]) => {
       setStats(s.data);
       setAccounts(a.data);
     }).finally(() => setLoading(false));

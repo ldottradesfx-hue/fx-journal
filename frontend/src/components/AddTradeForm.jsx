@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api';
 
 const SESSIONS = ['Asian', 'London', 'New York', 'Other'];
 const EMOTIONS = ['Calm', 'Confident', 'Anxious', 'Revenge', 'Bored', 'FOMO'];
@@ -46,7 +46,7 @@ export default function AddTradeForm({ accounts, onSave, onClose, initialAccount
   const [error, setError] = useState('');
 
   useEffect(() => {
-    axios.get('/api/trades/setup-types').then(r => setSetupTypes(r.data)).catch(() => {});
+    api.get('/api/trades/setup-types').then(r => setSetupTypes(r.data)).catch(() => {});
   }, []);
 
   const set = (key, val) => setForm(f => {
@@ -70,7 +70,7 @@ export default function AddTradeForm({ accounts, onSave, onClose, initialAccount
     try {
       const payload = { ...form };
       if (!payload.pnl) payload.pnl = 0;
-      const res = await axios.post('/api/trades', payload);
+      const res = await api.post('/api/trades', payload);
       onSave(res.data);
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to save trade');

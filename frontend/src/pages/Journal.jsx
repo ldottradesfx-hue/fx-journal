@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import axios from 'axios';
+import api from '../api';
 import TradeModal from '../components/TradeModal';
 import AddTradeForm from '../components/AddTradeForm';
 
@@ -30,14 +30,14 @@ export default function Journal() {
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    axios.get('/api/accounts').then(r => setAccounts(r.data));
+    api.get('/api/accounts').then(r => setAccounts(r.data));
     loadTrades(DEFAULT_FILTERS);
   }, []);
 
   async function loadTrades(f) {
     setLoading(true);
     const params = Object.fromEntries(Object.entries(f).filter(([, v]) => v));
-    const res = await axios.get('/api/trades', { params });
+    const res = await api.get('/api/trades', { params });
     setTrades(res.data);
     setLoading(false);
   }
